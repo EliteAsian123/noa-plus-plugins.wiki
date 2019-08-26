@@ -3,6 +3,7 @@
 * [Using NoaPlusPluginsBase](#using-noapluspluginsbase)
 * [Using ExamplePlugin](#using-exampleplugin)
 * [Using NoaTerrainGen](#using-noaterraingen)
+* [Using NoaChunkSave](#using-noachunksave)
 
 <hr>
 
@@ -81,9 +82,9 @@ noaTerrainGen.setTerrainGenType(type);
 * `flat` for a flat world generation
 * `default` for the default Noa generation
 
-Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this (`worldDataNeeded` event included):
+Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this:
 ```js
-// Register for world events
+// worldDataNeeded Event
 noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
     data = noaTerrainGen.genTerrain(id, data, x, y, z, [grassID, dirtID, stoneID]);
     // Tell noa the chunk's terrain data is now set
@@ -95,3 +96,39 @@ The first parameters are just passing through `id, data, x, y, z` but the last p
 * `default` 0: top layer, 1: bottom layer 
 
 This function returns `data`, so make sure you set `data` equal the function.
+
+<hr>
+
+# Using NoaChunkSave
+If you used Noa a lot, you probably realized that once a chunk unloads, all the data in the chunk disappears. So if you build something, go somewhere else, and come back, everything is gone. This plugin solves that issue. This is how you set it up:
+```js
+var voxelCrunch = require("voxel-crunch");
+
+// ...
+
+var noaChunkSave = new NoaChunkSave(nppb, voxelCrunch);
+nppb.addPlugin(noaChunkSave);
+```
+Now, you might realize the that this plugin requires `voxel-crunch`. `voxel-crunch` is a library that compresses chunks, so it doesn't take up as much space. To install it, go into your command prompt and go to your project's directory, and type `npm install voxel-crunch` and you are all good. Now NoaChunkSave needs to know when to save and load chunks so here is the code you have to put in the  `chunkBeingRemoved` event:
+```js
+// chunkBeingRemoved Event
+noa.world.on('chunkBeingRemoved', function(id, array, userData) {
+    noaChunkSave.chunkSave(id, array);
+});
+```
+`chunkSave` is a simple function the compresses and saves the chunk to a variable in the plugin. You just have to pass `id` and `array`. Now for the loading. This is a bit more complex. So in the `worldDataNeeded` event type this:
+```js
+// worldDataNeeded Event
+noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
+	if (noaChunkSave.isChunkSaved(id)) {
+		data = noaChunkSave.chunkLoad(id, data);
+	} else {
+                // Terrain generation code. If you are using NoaTerrainGen do this:
+		// data = noaTerrainGen.genTerrain(id, data, x, y, z, [grassID, dirtID, stoneID]);
+	}
+    // Tell noa the chunk's terrain data is now set
+    noa.world.setChunkData(id, data);
+});
+
+```
+So here `isChunkSaved` checks if a chunk with a id is saved into the save data. If it is then we set the data to `chunkLoad` uncompresses and returns the chunk data. Else, we generate the chunk.
