@@ -53,12 +53,12 @@ In this case, we are just printing what the nickname of dirt is. But you can do 
 ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
 To add it type:
 ```js
-var examplePlugin = new ExamplePlugin("MESSAGE");
+var examplePlugin = new ExamplePlugin(message);
 nppb.addPlugin(examplePlugin);
 ```
-`"MESSAGE"` is what it writes in the console.
+`message` is what it writes in the console.
 If you want it to type things in the console on demand, use this:
 ```js
-examplePlugin.say("MESSAGE");
+examplePlugin.say(message);
 ```
-Again, `"MESSAGE"` is what it writes in the console.
+Again, `message` is what it writes in the console.
