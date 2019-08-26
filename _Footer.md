@@ -1,1 +1,1 @@
-noa-plus-plugins wiki. noa-plus-plugins By: EliteAsian123. Noa Engine by Andy Hall.
+noa-plus-plugins wiki. noa-plus-plugins by EliteAsian123. Noa Engine by Andy Hall.
