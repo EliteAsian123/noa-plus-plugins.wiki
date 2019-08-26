@@ -20,7 +20,7 @@ To setup noa-plus-plugins, go into you index.js (that'll compile into your bundl
 var nppb = new NoaPlusPlugins(noa, BABYLON);
   
 // Add the ExamplePlugin and make it say "Hello World" (You can delete this)
-var examplePlugin = new ExamplePlugin("Hello World!");
+var examplePlugin = new ExamplePlugin(nppb, "Hello World!");
 nppb.addPlugin(examplePlugin);
 
 // Add any other plugins here
@@ -59,10 +59,10 @@ In this case, we are just printing what the nickname of dirt is. But you can do 
 ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
 To add it type:
 ```js
-var examplePlugin = new ExamplePlugin(message);
+var examplePlugin = new ExamplePlugin(nppb, message);
 nppb.addPlugin(examplePlugin);
 ```
-`message` is what it writes in the console.
+`message` is what it writes in the console. `nppb` is a reference the the noa-plus-plugins object.
 If you want it to type things in the console on demand, use this:
 ```js
 examplePlugin.say(message);
@@ -79,8 +79,8 @@ nppb.addPlugin(noaTerrainGen);
 noaTerrainGen.setTerrainGenType(type);
 ```
 `nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. `type` can be the following (string):
-* `flat` for a flat world generation
-* `default` for the default Noa generation
+* `flat` - a flat world generation
+* `default` - the default Noa generation
 
 Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this:
 ```js
@@ -92,8 +92,8 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 });
 ```
 The first parameters are just passing through `id, data, x, y, z` but the last parameter is the ids of the blocks that are used when generating. Here is a list of terrain generations and how they use the blocks:
-* `flat` 0: top layer, 1: middle layer, 2: bottom layer
-* `default` 0: top layer, 1: bottom layer 
+* `flat` - 0: top layer, 1: middle layer, 2: bottom layer
+* `default` - 0: top layer, 1: bottom layer 
 
 This function returns `data`, so make sure you set `data` equal the function.
 
@@ -134,3 +134,37 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 
 ```
 So here `isChunkSaved` checks if a chunk with a id is saved into the save data. If it is then we set the data to `chunkLoad` uncompresses and returns the chunk data. Else, we generate the chunk. `chunkLoad` returns data, so make sure you set data equal the function.
+
+<hr>
+
+# Using NoaEnvironment 
+NoaEnvironment is a plugin that adds effects to the game like fog and clouds. To setup this plugin, type this:
+```js
+var noaEnvironment = new NoaEnvironment(nppb, "textures/clouds.png");
+nppb.addPlugin(noaEnvironment);
+```
+`nppb` is a reference to the noa-plus-plugins object and the string after that is the texture for the clouds (We will get to that in a second).
+
+First let's cover fog. To setup fog type this:
+```js
+setFogOptions(babylonFogMode, babylonColorFog, density);
+```
+The parameter `babyloneFogMode` has to be a babylon fog mode, here is a list of them, pulled from the babylon documentation:
+* `BABYLON.Scene.FOGMODE_EXP` - the fog density is following an exponential function.
+* `BABYLON.Scene.FOGMODE_EXP2` - same as above but faster.
+* `BABYLON.Scene.FOGMODE_LINEAR` - the fog density is following a linear function.
+
+Now these reference fog density, the last parameter, which is just the density of the fog.
+
+The `babylonColorFog` parameter, is the color of the fog. Here is how you'd do that:
+```js
+// The color that I recommend
+new BABYLON.Color3(0.9, 0.9, 0.85);
+```
+The color is just RGB (Decimal).
+
+Next for the clouds. Like I said before, the second parameter in the constructor is the path to the texture. The texture isn't the texture of the actual cloud, rather all the clouds in a flat plane. I made a texture in the `test-game` so you can take a [look at that](https://github.com/EliteAsian123/noa-plus-plugins/blob/master/test-game/textures/clouds.png) (The color of the clouds are white! You might not see the texture!). Next we need to tell the plugin the properties of the clouds. To do that do this:
+```js
+noaEnvironment.setCloudOptions(opacity, color, height);
+```
+`opacity` is the opacity of the clouds. `color` is the tint of clouds, same format as the fog color. `height` is the height the clouds are from y level 0.
