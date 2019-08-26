@@ -1,6 +1,7 @@
 ### This is a list of all plugins and how to use them. It also includes how to setup noa-plus-plugins.
 * [Setup](#setup)
 * [Using NoaPlusPluginsBase](#using-noapluspluginsbase)
+* [Using ExamplePlugin](#using-exampleplugin)
 
 <hr>
 
@@ -16,13 +17,16 @@ To setup noa-plus-plugins, go into you index.js (that'll compile into your bundl
 // Init noa-plus-plugins
 var nppb = new NoaPlusPlugins(noa, BABYLON);
   
-// Add the ExamplePlugin and make it say "Hello World"
+// Add the ExamplePlugin and make it say "Hello World" (You can delete this)
 nppb.addPlugin(new ExamplePlugin("Hello World"));
+
+// Add any other plugins here
 ```
 Note that `BABYLON` is the legacy `BABYLON` variable, and can be gotten like this:
 ```js
 import * as BABYLON from '@babylonjs/core/Legacy/legacy'
 ```
+
 # Using NoaPlusPluginsBase
 NoaPlusPluginsBase, is a object you created when doing:
 ```js
@@ -43,3 +47,11 @@ console.log(nppb.getBlockCustomOptions(dirtID, "nickname"));
 ``` 
 In this case, we are just printing what the nickname of dirt is. But you can do whatever you want with this. How is this useful? Well every block can have a nickname and when you click on it, it says its nickname in the console. A more practical thing would be hardness. Every block would have a hardness, and if you break a block it takes longer depending on how much the hardness is.
 > Remember that this is per block ID not per block. So every dirt block will have the same properties.
+
+# Using ExamplePlugin
+ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
+To add it type:
+```js
+nppb.addPlugin(new ExamplePlugin("MESSAGE"));
+```
+`"MESSAGE"` is what it writes in the console.
