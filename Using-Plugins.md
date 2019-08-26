@@ -77,7 +77,7 @@ var noaTerrainGen = new NoaTerrainGen(nppb);
 nppb.addPlugin(noaTerrainGen);
 noaTerrainGen.setTerrainGenType(type);
 ```
-`nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. `type` can be the following:
+`nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. `type` can be the following (string):
 * `flat` for a flat world generation
 * `default` for the default Noa generation
 
