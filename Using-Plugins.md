@@ -73,7 +73,7 @@ Again, `message` is what it writes in the console.
 # Using NoaTerrainGen
 NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
 ```js
-var noaTerrainGen = new NoaTerrainGen(nppb)
+var noaTerrainGen = new NoaTerrainGen(nppb);
 nppb.addPlugin(noaTerrainGen);
 noaTerrainGen.setTerrainGenType(type);
 ```
