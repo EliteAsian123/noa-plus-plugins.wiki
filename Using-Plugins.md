@@ -93,3 +93,5 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 The first parameters are just passing through `id, data, x, y, z` but the last parameter is the ids of the blocks that are used when generating. Here is a list of terrain generations and how they use the blocks:
 * `flat` 0: top layer, 1: middle layer, 2: bottom layer
 * `default` 0: top layer, 1: bottom layer 
+
+This function returns `data`, so make sure you set `data` equal the function.
