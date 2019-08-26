@@ -131,4 +131,4 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 });
 
 ```
-So here `isChunkSaved` checks if a chunk with a id is saved into the save data. If it is then we set the data to `chunkLoad` uncompresses and returns the chunk data. Else, we generate the chunk.
+So here `isChunkSaved` checks if a chunk with a id is saved into the save data. If it is then we set the data to `chunkLoad` uncompresses and returns the chunk data. Else, we generate the chunk. This function returns data, so make sure you set data equal the function.
