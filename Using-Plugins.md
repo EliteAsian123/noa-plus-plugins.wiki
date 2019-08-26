@@ -18,7 +18,8 @@ To setup noa-plus-plugins, go into you index.js (that'll compile into your bundl
 var nppb = new NoaPlusPlugins(noa, BABYLON);
   
 // Add the ExamplePlugin and make it say "Hello World" (You can delete this)
-nppb.addPlugin(new ExamplePlugin("Hello World"));
+var examplePlugin = new ExamplePlugin("MESSAGE");
+nppb.addPlugin(examplePlugin);
 
 // Add any other plugins here
 ```
@@ -52,6 +53,7 @@ In this case, we are just printing what the nickname of dirt is. But you can do 
 ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
 To add it type:
 ```js
-nppb.addPlugin(new ExamplePlugin("MESSAGE"));
+var examplePlugin = new ExamplePlugin("MESSAGE");
+nppb.addPlugin(examplePlugin);
 ```
 `"MESSAGE"` is what it writes in the console.
