@@ -109,7 +109,7 @@ var voxelCrunch = require("voxel-crunch");
 var noaChunkSave = new NoaChunkSave(nppb, voxelCrunch);
 nppb.addPlugin(noaChunkSave);
 ```
-Now, you might realize the that this plugin requires `voxel-crunch`. `voxel-crunch` is a library that compresses chunks, so it doesn't take up as much space. To install it, go into your command prompt and go to your project's directory, and type `npm install voxel-crunch` and you are all good. 
+Now, you might realize the that this plugin requires `voxel-crunch`. `voxel-crunch` is a library that compresses chunks, so it doesn't take up as much space. To install it, go into your command prompt and go to your project's directory, and type `npm install voxel-crunch` and you are all good. Soon, I'll make a version of this plugin that includes `voxel-crunch`.
 
 Now NoaChunkSave needs to know when to save and load chunks so here is the code you have to put in the  `chunkBeingRemoved` event:
 ```js
