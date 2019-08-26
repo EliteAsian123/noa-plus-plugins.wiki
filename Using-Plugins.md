@@ -13,7 +13,10 @@ var nppb = new NoaPlusPlugins(noa, BABYLON);
 // Add the ExamplePlugin and make it say "Hello World"
 nppb.addPlugin(new ExamplePlugin("Hello World"));
 ```
-
+Note that `BABYLON` is the legacy `BABYLON` variable, and can be gotten like this:
+```js
+import * as BABYLON from '@babylonjs/core/Legacy/legacy'
+```
 # Using NoaPlusPluginsBase
 NoaPlusPluginsBase, is a object you created when doing:
 ```js
