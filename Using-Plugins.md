@@ -1,6 +1,6 @@
 ### This is a list of all plugins and how to use them. It also includes how to setup noa-plus-plugins.
-* [Setup](https://github.com/EliteAsian123/noa-plus-plugins/wiki/Using-Plugins#setup)
-* [Using NoaPlusPluginsBase](https://github.com/EliteAsian123/noa-plus-plugins/wiki/Using-Plugins#using-noapluspluginsbase)
+* [Setup](#setup)
+* [Using NoaPlusPluginsBase](#using-noapluspluginsbase)
 
 <hr>
 
