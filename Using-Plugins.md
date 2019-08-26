@@ -31,7 +31,7 @@ Do this:
 ```js
 var dirtID = nppb.registerBlock(1, { material: "dirt" }, { nickname: "Mr. Dirt" });
 ```
-Now it looks pretty much the same, except for a extra array at the end. That array can have anything you want in it. To get info form that array is simple. Just do this:
+Now it looks pretty much the same, except for a extra array at the end. That array can have anything you want in it. To get info from that array is simple. Just do this:
 ```js
 console.log(nppb.getBlockCustomOptions(dirtID, "nickname"));
 ``` 
