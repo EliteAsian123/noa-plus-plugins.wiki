@@ -57,3 +57,8 @@ var examplePlugin = new ExamplePlugin("MESSAGE");
 nppb.addPlugin(examplePlugin);
 ```
 `"MESSAGE"` is what it writes in the console.
+If you want it to type things in the console on demand, use this:
+```js
+examplePlugin.say("MESSAGE");
+```
+Again, `"MESSAGE"` is what it writes in the console.
