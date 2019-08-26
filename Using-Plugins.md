@@ -1,3 +1,9 @@
+### This is a list of all plugins and how to use them. It also includes how to setup noa-plus-plugins.
+* [Setup](https://github.com/EliteAsian123/noa-plus-plugins/wiki/Using-Plugins#setup)
+* [Using NoaPlusPluginsBase](https://github.com/EliteAsian123/noa-plus-plugins/wiki/Using-Plugins#using-noapluspluginsbase)
+
+<hr>
+
 # Setup
 Clone this repository and move the `all-plugins` folder into your project (Make sure you have [Noa Engine](https://github.com/andyhall/noa) installed in that same project!) then in the index.html file, add these lines of code **above bundle.js**:
 ```html
