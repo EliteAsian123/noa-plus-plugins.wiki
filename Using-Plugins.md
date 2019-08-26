@@ -4,6 +4,7 @@
 * [Using ExamplePlugin](#using-exampleplugin)
 * [Using NoaTerrainGen](#using-noaterraingen)
 * [Using NoaChunkSave](#using-noachunksave)
+* [Using NoaEnvironment](#using-noaenvironment)
 
 <hr>
 
