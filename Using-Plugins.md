@@ -2,6 +2,7 @@
 * [Setup](#setup)
 * [Using NoaPlusPluginsBase](#using-noapluspluginsbase)
 * [Using ExamplePlugin](#using-exampleplugin)
+* [Using NoaTerrainGen](#using-noaterraingen)
 
 <hr>
 
@@ -28,6 +29,8 @@ Note that `BABYLON` is the legacy `BABYLON` variable, and can be gotten like thi
 import * as BABYLON from '@babylonjs/core/Legacy/legacy'
 ```
 
+<hr>
+
 # Using NoaPlusPluginsBase
 NoaPlusPluginsBase, is a object you created when doing:
 ```js
@@ -49,6 +52,8 @@ console.log(nppb.getBlockCustomOptions(dirtID, "nickname"));
 In this case, we are just printing what the nickname of dirt is. But you can do whatever you want with this. How is this useful? Well every block can have a nickname and when you click on it, it says its nickname in the console. A more practical thing would be hardness. Every block would have a hardness, and if you break a block it takes longer depending on how much the hardness is.
 > Remember that this is per block ID not per block. So every dirt block will have the same properties.
 
+<hr>
+
 # Using ExamplePlugin
 ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
 To add it type:
@@ -62,3 +67,29 @@ If you want it to type things in the console on demand, use this:
 examplePlugin.say(message);
 ```
 Again, `message` is what it writes in the console.
+
+<hr>
+
+# Using NoaTerrainGen
+NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
+```js
+var noaTerrainGen = new NoaTerrainGen(nppb)
+nppb.addPlugin(noaTerrainGen);
+noaTerrainGen.setTerrainGenType(type);
+```
+`nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. `type` can be the following:
+* `flat` for a flat world generation
+* `default` for the default Noa generation
+
+Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this (`worldDataNeeded` event included):
+```js
+// Register for world events
+noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
+    data = noaTerrainGen.genTerrain(id, data, x, y, z, [grassID, dirtID, stoneID]);
+    // Tell noa the chunk's terrain data is now set
+    noa.world.setChunkData(id, data);
+});
+```
+The first parameters are just passing through `id, data, x, y, z` but the last parameter is the ids of the blocks that are used when generating. Here is a list of terrain generations and how they use the blocks:
+* `flat` 0: top layer, 1: middle layer, 2: bottom layer
+* `default` 0: top layer, 1: bottom layer 
