@@ -136,9 +136,30 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 ```
 So here `isChunkSaved` checks if a chunk with a id is saved into the save data. If it is then we set the data to `chunkLoad` uncompresses and returns the chunk data. Else, we generate the chunk. `chunkLoad` returns data, so make sure you set data equal the function.
 
+To get the save data as a array, use this function:
+```js
+var i = noaChunkSave.getSaveData();
+```
+and if you want to get the save data as a JSON string, use this:
+```js
+var i = noaChunkSave.getSaveDataJSON();
+```
+Next, let's load some data. But first: **THESE FUNCTIONS ONLY WORK AT THE START OF THE PROGRAM. USING THEM MID-GAME WILL MOST LIKELY NOT WORK**. So with that out of the way, here is the function:
+```js
+noaChunkSave.setSaveData(saveData);
+```
+The parameter `saveData` is the save data as a object array. Simple right? Well, there a catch, which I already mentioned.
+You cannot do this mid-game so how do you get the save data in the first place? The answer is `localstorage`. This allows you to store the data in your browser. But `localstorage` only allows strings so you should use this:
+```js
+noaChunkSave.setSaveDataJSON(saveData);
+```
+Same thing, but as you put in a JSON string instead of a array. So now you can use `getSaveDataJSON()` to save it, and `setSaveDataJSON(saveData)` to load it. I will not cover how to use `localstorage` to save the data.
+
 <hr>
 
 # Using NoaEnvironment 
+> Special Thanks to [levlups](https://github.com/levlups) for giving me the code for this.
+
 NoaEnvironment is a plugin that adds effects to the game like fog and clouds. To setup this plugin, type this:
 ```js
 var noaEnvironment = new NoaEnvironment(nppb, "textures/clouds.png");
@@ -169,3 +190,9 @@ Next for the clouds. Like I said before, the second parameter in the constructor
 noaEnvironment.setCloudOptions(opacity, color, height);
 ```
 `opacity` is the opacity of the clouds. `color` is the tint of clouds, same format as the fog color. `height` is the height the clouds are from y level 0.
+
+If you want to disable the fog or the clouds mid-game use these:
+```js
+noaEnvironment.disableFog();
+noaEnvironment.disableClouds();
+```
