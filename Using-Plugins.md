@@ -34,6 +34,8 @@ import * as BABYLON from '@babylonjs/core/Legacy/legacy'
 <hr>
 
 # Using NoaPlusPluginsBase
+*Import using:* `<script type="text/javascript" src="all-plugins/noa-plus-plugins-base.js"></script>`
+
 NoaPlusPluginsBase, is a object you created when doing:
 ```js
 var nppb = new NoaPlusPlugins(noa, BABYLON);
@@ -57,6 +59,8 @@ In this case, we are just printing what the nickname of dirt is. But you can do 
 <hr>
 
 # Using ExamplePlugin
+*Import using:* `<script type="text/javascript" src="all-plugins/example-plugin.js"></script>`
+
 ExamplePlugin is a super small plugin that prints out what you pass in. It makes sure that noa-plus-plugins is working!
 To add it type:
 ```js
@@ -73,6 +77,8 @@ Again, `message` is what it writes in the console.
 <hr>
 
 # Using NoaTerrainGen
+*Import using:* `<script type="text/javascript" src="all-plugins/noa-terrain-gen.js"></script>`
+
 NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
 ```js
 var noaTerrainGen = new NoaTerrainGen(nppb);
@@ -101,6 +107,8 @@ This function returns `data`, so make sure you set `data` equal the function.
 <hr>
 
 # Using NoaChunkSave
+*Import using:* `<script type="text/javascript" src="all-plugins/noa-chunk-save.js"></script>`
+
 If you used Noa a lot, you probably realized that once a chunk unloads, all the data in the chunk disappears. So if you build something, go somewhere else, and come back, everything is gone. This plugin solves that issue. This is how you set it up:
 ```js
 var voxelCrunch = require("voxel-crunch");
@@ -158,6 +166,8 @@ Same thing, but as you put in a JSON string instead of a array. So now you can u
 <hr>
 
 # Using NoaEnvironment 
+*Import using:* `<script type="text/javascript" src="all-plugins/noa-environment.js"></script>`
+
 > Special Thanks to [levlups](https://github.com/levlups) for giving me the code for this.
 
 NoaEnvironment is a plugin that adds effects to the game like fog and clouds. To setup this plugin, type this:
