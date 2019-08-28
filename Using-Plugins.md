@@ -83,11 +83,14 @@ NoaTerrainGen is a plugin that does terrain generation for you. To setup do this
 ```js
 var noaTerrainGen = new NoaTerrainGen(nppb);
 nppb.addPlugin(noaTerrainGen);
-noaTerrainGen.setTerrainGenType(type);
+noaTerrainGen.setTerrainGenType(type, [seed]);
 ```
 `nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. `type` can be the following (string):
 * `flat` - a flat world generation
 * `default` - the default Noa generation
+* `simplex` - pseudorandom generation using simplex noise
+
+`[seed]` is a optional parameter that is the seed for `simplex` generation.
 
 Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this:
 ```js
@@ -101,6 +104,7 @@ noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
 The first parameters are just passing through `id, data, x, y, z` but the last parameter is the ids of the blocks that are used when generating. Here is a list of terrain generations and how they use the blocks:
 * `flat` - 0: top layer, 1: middle layer, 2: bottom layer
 * `default` - 0: top layer, 1: bottom layer 
+* `simplex` - 0: top layer, 1: middle layer, 2: bottom layer
 
 This function returns `data`, so make sure you set `data` equal the function.
 
