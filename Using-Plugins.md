@@ -79,6 +79,8 @@ Again, `message` is what it writes in the console.
 # Using NoaTerrainGen
 *Import using:* `<script type="text/javascript" src="all-plugins/noa-terrain-gen.js"></script>`
 
+> This plugin uses [noise.js](https://github.com/josephg/noisejs)
+
 NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
 ```js
 var noaTerrainGen = new NoaTerrainGen(nppb);
