@@ -85,32 +85,31 @@ NoaTerrainGen is a plugin that does terrain generation for you. To setup do this
 ```js
 var noaTerrainGen = new NoaTerrainGen(nppb);
 nppb.addPlugin(noaTerrainGen);
-noaTerrainGen.setTerrainGenType(type, [seed]);
 ```
 `nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. 
-
-For the `setTerrainGenType` function, `type` can be the following (string):
-* `flat` - a flat world generation
-* `default` - the default Noa generation
-* `simplex` - pseudorandom generation using simplex noise
-
-`[seed]` is a optional parameter that is the seed for `simplex` generation.
 
 Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this:
 ```js
 // worldDataNeeded Event
 noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
-    data = noaTerrainGen.genTerrain(id, data, x, y, z, [grassID, dirtID, stoneID]);
+    data = noaTerrainGen.genSimpleTerrain(id, data, x, y, z, [grassID, dirtID, stoneID], "simplex");
     // Tell noa the chunk's terrain data is now set
     noa.world.setChunkData(id, data);
 });
 ```
-The first parameters are just passing through `id, data, x, y, z` but the last parameter is the ids of the blocks that are used when generating. Here is a list of terrain generations and how they use the blocks:
+The first parameters in the `genSimpleTerrain` function, are just passing through `id, data, x, y, z` but the last parameter (we'll talk about second last in a second) is the type of terrain we should generate. Here is a list of the terrain types:
+* `flat` - a flat world generation
+* `default` - the default Noa generation
+* `simplex` - pseudorandom generation using simplex noise
+
+The second last are the block ids used for generation. Here is a list for what each id in the array means for each generation type:
 * `flat` - 0: top layer, 1: middle layer, 2: bottom layer
 * `default` - 0: top layer, 1: bottom layer 
 * `simplex` - 0: top layer, 1: middle layer, 2: bottom layer
 
-This function returns `data`, so make sure you set `data` equal the function.
+There is also a optional parameter you can add at the end which is the seed for the `simplex` generation.
+
+> This function returns `data`, so make sure you set `data` equal the function.
 
 <hr>
 
