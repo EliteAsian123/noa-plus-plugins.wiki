@@ -79,14 +79,14 @@ Again, `message` is what it writes in the console.
 # Using NoaTerrainGen
 *Import using:* `<script type="text/javascript" src="all-plugins/noa-terrain-gen.js"></script>`
 
-> This plugin uses [noise.js](https://github.com/josephg/noisejs)
+> This plugin uses [simplex-noise.js](https://github.com/jwagner/simplex-noise.js) but it is included.
 
 NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
 ```js
-var noaTerrainGen = new NoaTerrainGen(nppb);
+var noaTerrainGen = new NoaTerrainGen(nppb, seed);
 nppb.addPlugin(noaTerrainGen);
 ```
-`nppb` is the [NoaPlusPlugins](#using-noapluspluginsbase) object. 
+`nppb` is the NoaPlusPlugins object, and `seed` is the seed for pseudorandom generation.
 
 Now this it self does nothing as you need to tell it when to generate terrain, so in the `worldDataNeed` event, do this:
 ```js
@@ -107,10 +107,38 @@ The second last are the block ids used for generation. Here is a list for what e
 * `default` - 0: top layer, 1: bottom layer 
 * `simplex` - 0: top layer, 1: middle layer, 2: bottom layer
 
-There is also a optional parameter you can add at the end which is the seed for the `simplex` generation.
-
 > This function returns `data`, so make sure you set `data` equal the function.
 
+Next function is `genAdvancedTerrain` which is used like this:
+
+```js
+var terrainOptions = {
+    a_zoom: 100,
+    a_height: 7,
+    b_zoom: 50,
+    b_height: 3,
+    c_zoom: 500,
+    c_height: 10
+};
+
+// worldDataNeeded Event
+noa.world.on("worldDataNeeded", function (id, data, x, y, z) {
+    data = noaTerrainGen.genAdvancedTerrain(id, data, x, y, z, [grassID, dirtID, stoneID], terrainOptions);
+    // Tell noa the chunk's terrain data is now set
+    noa.world.setChunkData(id, data);
+});
+```
+This function generates pseudorandom terrain with some parameters in `terrainOptions` which is a object. Here are the following options you can set in `terrainOptions`:
+* `a_zoom: (float)` the zoom of the first height map.
+* `a_height: (float)` the amplitude of the first height map.
+* `b_zoom: (float)` the zoom of the second height map.
+* `b_height: (float)` the amplitude of the second height map.
+* `c_zoom: (float)` the zoom of the third height map.
+* `c_height: (float)` the amplitude of the third height map.
+
+These three height maps are layered on top of each other, giving this terrain generation a more natural look. You can mess around with the settings and get many cool and funny results. Have fun!
+
+> This function returns `data`, so make sure you set `data` equal the function.
 <hr>
 
 # Using NoaChunkSave
