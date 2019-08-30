@@ -236,6 +236,15 @@ noaEnvironment.setCloudOptions(opacity, color, height);
 ```
 `opacity` is the opacity of the clouds. `color` is the tint of clouds, same format as the fog color. `height` is the height the clouds are from y level 0.
 
+Now to make the clouds move and infinite, type this:
+```js
+// Ran before each render
+noa.on('beforeRender', function(dt) {
+	noaEnvironment.moveClouds(dt / 1000000, 0);
+});
+```
+The `moveClouds` function, make the clouds follow the player, and scrolls the uvs to make it infinite and the appearance of movement. The first parameter is the scrolling on the U axis (X), and the second is scrolling on the V axis (Z). This function is in the `beforeRender` event, which is ran before rendering on every frame.
+
 If you want to disable the fog or the clouds mid-game use these:
 ```js
 noaEnvironment.disableFog();
