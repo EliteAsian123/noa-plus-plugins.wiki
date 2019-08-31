@@ -81,6 +81,8 @@ Again, `message` is what it writes in the console.
 
 > This plugin uses [simplex-noise.js](https://github.com/jwagner/simplex-noise.js) but it is included.
 
+> This is good to use as a testing ground but it is recommended you make a terrain generator yourself for full customizability.
+
 NoaTerrainGen is a plugin that does terrain generation for you. To setup do this:
 ```js
 var noaTerrainGen = new NoaTerrainGen(nppb, seed);
