@@ -1,10 +1,12 @@
-### This is a list of all plugins and how to use them. It also includes how to setup noa-plus-plugins.
+### This is a list of all\* plugins and how to use them. It also includes how to setup noa-plus-plugins.
 * [Setup](#setup)
 * [Using NoaPlusPluginsBase](#using-noapluspluginsbase)
 * [Using ExamplePlugin](#using-exampleplugin)
 * [Using NoaTerrainGen](#using-noaterraingen)
 * [Using NoaChunkSave](#using-noachunksave)
 * [Using NoaEnvironment](#using-noaenvironment)
+
+*\*All plugins made by EliteAsian123*
 
 <hr>
 
@@ -55,6 +57,8 @@ console.log(nppb.getBlockCustomOptions(dirtID, "nickname"));
 ``` 
 In this case, we are just printing what the nickname of dirt is. But you can do whatever you want with this. How is this useful? Well every block can have a nickname and when you click on it, it says its nickname in the console. A more practical thing would be hardness. Every block would have a hardness, and if you break a block it takes longer depending on how much the hardness is.
 > Remember that this is per block ID not per block. So every dirt block will have the same properties.
+
+NoaPlusPluginsBase also includes a Decal system. Read about it [here](./Decals).
 
 <hr>
 
