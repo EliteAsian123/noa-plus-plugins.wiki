@@ -293,4 +293,7 @@ noa.on('beforeRender', function(dt) {
     noaBlockBreak.render(dt, 1);
 });
 ```
-`dt` is delta time which is important for making the break speed consistent and the `1` after that is the modifier for break speed. `0.5` is half the speed and `2` is double the speed.
+`dt` is delta time which is important for making the break speed consistent and the `1` after that is the modifier for break speed. `0.5` is half the speed and `2` is double the speed. It is also very important that all blocks have the custom option `hardness` to indicate how long it will take to break a block. It would be something like this
+```js
+var dirtID = nppb.registerBlock(1, { material: "dirt" }, { hardness: 2 });
+```
