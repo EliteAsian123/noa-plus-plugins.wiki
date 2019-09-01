@@ -256,3 +256,41 @@ If you want to disable the fog or the clouds mid-game use these:
 noaEnvironment.disableFog();
 noaEnvironment.disableClouds();
 ```
+
+<hr>
+
+# Using NoaBlockBreak
+NoaBlockBreak allows you to break blocks like in Minecraft survival mode. To do this you need 8 frames of breaking animation and the following code to setup.
+```js
+var glvec3 = require("gl-vec3");
+var texturesArray = [
+    "textures/break_decal_0.png",
+    "textures/break_decal_1.png",
+    "textures/break_decal_2.png",
+    "textures/break_decal_3.png",
+    "textures/break_decal_4.png",
+    "textures/break_decal_5.png",
+    "textures/break_decal_6.png",
+    "textures/break_decal_7.png"
+];
+var noaBlockBreak = new NoaBlockBreak(nppb, glvec3, texturesArray);
+nppb.addPlugin(noaBlockBreak);
+```
+This plugin needs `gl-vec3` which is a library that Noa needs so you shouldn't need to install it. Everything in the `texturesArray` are the 8 frames of breaking animation. Next to make it actually work do this in the `fire` key event.
+```js
+noa.inputs.down.on("fire", function () {
+    noaBlockBreak.fireDown();
+});
+
+noa.inputs.up.on("fire", function () {
+    noaBlockBreak.fireUp();
+});
+```
+This tells the plugin when you press and release the fire button. Next in the `beforeRender` event do this:
+```js
+noa.on('beforeRender', function(dt) {
+    // noaEnvironment.moveClouds(dt / 1000000, 0); if you are using NoaEnvironment
+    noaBlockBreak.render(dt, 1);
+});
+```
+`dt` is delta time which is important for making the break speed consistent and the `1` after that is the modifier for break speed. `0.5` is half the speed and `2` is double the speed.
