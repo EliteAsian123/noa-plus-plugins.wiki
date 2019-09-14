@@ -297,3 +297,10 @@ noa.on('beforeRender', function(dt) {
 ```js
 var dirtID = nppb.registerBlock(1, { material: "dirt" }, { hardness: 2 });
 ```
+If you want to add a hook for when the block is broken, do this:
+```js
+function onBlockBreak(block) {
+	console.log(block);
+}
+noaBlockBreak.addHook(onBlockBreak);
+```
