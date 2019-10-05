@@ -5,6 +5,7 @@
 * [Using NoaTerrainGen](#using-noaterraingen)
 * [Using NoaChunkSave](#using-noachunksave)
 * [Using NoaEnvironment](#using-noaenvironment)
+* [Using NoaBlockBreak](#using-noablockbreak)
 
 *\*All plugins made by EliteAsian123*
 
